@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Header from './Header'
 import MainSection from './MainSection'
 import Products from './pages/Product/products.jsx'
+import Brands from './pages/Brands/brands.jsx'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
           <Routes>
             <Route path="/" element={<MainSection />} />
             <Route path="/shop" element={<Products />} />
+            <Route path="/brands" element={<Brands />} />
           </Routes>
         </div>
 
