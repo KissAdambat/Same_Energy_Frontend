@@ -4,6 +4,7 @@ import Header from './Header'
 import MainSection from './MainSection'
 import Products from './pages/Product/products.jsx'
 import Brands from './pages/Brands/brands.jsx'
+import About from './pages/About/about.jsx'
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
             <Route path="/" element={<MainSection />} />
             <Route path="/shop" element={<Products />} />
             <Route path="/brands" element={<Brands />} />
+            <Route path="/about" element={<About />} />
           </Routes>
         </div>
 
