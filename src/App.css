@@ -56,6 +56,28 @@ nav a.active {
   color: #d4af37;
 }
 
+nav a.profile-link {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
+}
+
+nav a.profile-link:hover {
+  color: inherit;
+}
+
+.profile-avatar {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #d4af37;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .cart {
   padding: 9px 19px;
   background: #d4af37;

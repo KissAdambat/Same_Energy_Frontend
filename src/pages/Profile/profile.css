@@ -1,0 +1,241 @@
+.profile-page {
+  width: min(100% - 32px, 900px);
+  margin: 0 auto;
+  padding: 52px 0 64px;
+}
+
+.page-heading {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #d4af37;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-size: clamp(26px, 5vw, 38px);
+  font-weight: 500;
+  letter-spacing: 4px;
+}
+
+.page-heading > p:last-child {
+  color: #888;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.profile-card {
+  margin-top: 18px;
+  padding: 28px;
+  border: 1px solid #242424;
+  background: #0e0e0e;
+}
+
+.profile-overview {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 32px;
+}
+
+.avatar-column {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+.profile-picture {
+  width: 140px;
+  height: 140px;
+  border: 2px solid #d4af37;
+  border-radius: 50%;
+  background: #1f1f1f;
+  object-fit: cover;
+}
+
+.upload-button,
+.gold-button,
+.danger-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border: 0;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+.upload-button,
+.gold-button {
+  background: #d4af37;
+  color: #0b0b0b;
+}
+
+.upload-button:hover,
+.gold-button:hover {
+  background: #e3bf45;
+}
+
+.avatar-column small,
+.form-note {
+  color: #858585;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.profile-form h2,
+.profile-card h2 {
+  margin: 0 0 18px;
+  color: #fff;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.profile-form label {
+  margin: 16px 0 8px;
+  color: #b0b0b0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.profile-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  border: 1px solid #303030;
+  outline: none;
+  background: #0d0d0d;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+
+.profile-form input:focus {
+  border-color: #d4af37;
+}
+
+.profile-form input[readonly] {
+  color: #858585;
+}
+
+.profile-form input:disabled {
+  border-color: #242424;
+  background: #101010;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.profile-form .gold-button {
+  align-self: flex-start;
+  margin-top: 20px;
+}
+
+.gold-button:disabled {
+  border-color: #303030;
+  background: #222;
+  color: #777;
+  cursor: not-allowed;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+}
+
+.purchase-list {
+  margin-top: 18px;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 22px;
+  border: 1px dashed #303030;
+  color: #858585;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.account-settings,
+.danger-zone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.account-settings h2,
+.danger-zone h2 {
+  margin-bottom: 10px;
+}
+
+.account-settings .form-note,
+.danger-zone .form-note {
+  margin: 0;
+}
+
+.danger-button {
+  justify-self: start;
+  border: 1px solid #8a3030;
+  background: transparent;
+  color: #d97b7b;
+}
+
+.danger-button:hover {
+  background: #351717;
+}
+
+.profile-message {
+  min-height: 20px;
+  margin: 0;
+  color: #d4af37;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .profile-page {
+    padding-top: 36px;
+  }
+
+  .profile-card {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .profile-overview,
+  .account-settings,
+  .danger-zone {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-form .gold-button,
+  .danger-button {
+    width: 100%;
+  }
+}

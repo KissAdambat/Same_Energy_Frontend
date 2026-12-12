@@ -6,6 +6,8 @@ import Products from './pages/Product/products.jsx'
 import Brands from './pages/Brands/brands.jsx'
 import About from './pages/About/about.jsx'
 import Contact from './pages/Contact/contact.jsx'
+import Login from './pages/Login/login.jsx'
+import Profile from './pages/Profile/profile.jsx'
 
 function App() {
   return (
@@ -20,6 +22,8 @@ function App() {
             <Route path="/brands" element={<Brands />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/profile" element={<Profile />} />
           </Routes>
         </div>
 
