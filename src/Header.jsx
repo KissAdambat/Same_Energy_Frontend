@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import defaultAvatar from './assets/profile-pictures/default.svg'
-import { useCart } from './useCart'
+import { formatPrice, getCartTotal, useCart } from './useCart'
 
 export default function Header() {
   const navigate = useNavigate()
@@ -12,6 +12,7 @@ export default function Header() {
   const [profileRevision, setProfileRevision] = useState(0)
   const [cartOpen, setCartOpen] = useState(false)
   const itemCount = items.reduce((total, item) => total + item.quantity, 0)
+  const cartTotal = getCartTotal(items)
 
   useEffect(() => {
     const updateAuthentication = () => {
@@ -172,16 +173,26 @@ export default function Header() {
                     </li>
                   ))}
                 </ul>
-                <button
-                  className="cart-checkout"
-                  type="button"
-                  onClick={() => {
-                    setCartOpen(false)
-                    navigate('/checkout')
-                  }}
-                >
-                  CHECK OUT
-                </button>
+                <div className="cart-checkout-footer">
+                  <p className="cart-total">
+                    <span>ORDER TOTAL</span>
+                    <strong>
+                      {cartTotal === null
+                        ? 'Price unavailable'
+                        : formatPrice(cartTotal)}
+                    </strong>
+                  </p>
+                  <button
+                    className="cart-checkout"
+                    type="button"
+                    onClick={() => {
+                      setCartOpen(false)
+                      navigate('/checkout')
+                    }}
+                  >
+                    CHECK OUT
+                  </button>
+                </div>
               </>
             )}
           </section>

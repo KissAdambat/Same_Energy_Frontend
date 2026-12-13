@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useCart } from '../../useCart'
+import { formatPrice, getCartTotal, useCart } from '../../useCart'
 import './checkout.css'
 
 const PAYMENT_METHODS = [
@@ -59,6 +59,7 @@ function getSavedCustomerDetails() {
 
 export default function Checkout() {
   const { items } = useCart()
+  const cartTotal = getCartTotal(items)
   const [step, setStep] = useState('address')
   const [deliveryDetails, setDeliveryDetails] = useState(null)
   const [paymentMethod, setPaymentMethod] = useState('')
@@ -101,6 +102,14 @@ export default function Checkout() {
             3. REVIEW
           </li>
         </ol>
+        <p className="checkout-total">
+          <span>ORDER TOTAL</span>
+          <strong>
+            {cartTotal === null
+              ? 'Price unavailable'
+              : formatPrice(cartTotal)}
+          </strong>
+        </p>
 
         {step === 'address' && (
           <form className="checkout-form" onSubmit={submitDeliveryDetails}>

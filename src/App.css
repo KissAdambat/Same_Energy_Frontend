@@ -222,12 +222,35 @@ nav a.profile-link:hover {
   letter-spacing: 1px;
 }
 
-.cart-checkout {
+.cart-checkout-footer {
   position: sticky;
   bottom: 0;
+  margin-top: 20px;
+  padding-top: 12px;
+  background: #0b0b0b;
+}
+
+.cart-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  color: #aaa;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.cart-total strong {
+  color: #d4af37;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+.cart-checkout {
   width: 100%;
   min-height: 46px;
-  margin-top: 20px;
+  margin-top: 12px;
   border: 0;
   background: #d4af37;
   color: #0b0b0b;

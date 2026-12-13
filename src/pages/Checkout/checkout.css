@@ -46,6 +46,25 @@
   color: #d4af37;
 }
 
+.checkout-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -12px 0 28px;
+  padding: 16px 0;
+  border-bottom: 1px solid #303030;
+  color: #aaa;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.checkout-total strong {
+  color: #d4af37;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
 .checkout-form,
 .checkout-payment,
 .checkout-review {
