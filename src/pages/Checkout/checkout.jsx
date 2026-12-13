@@ -37,15 +37,23 @@ function getSavedCustomerDetails() {
   const profileName = email
     ? localStorage.getItem(`sameenergy_profile_name:${email}`) || ''
     : ''
+  const addressParts =
+    typeof userData.address === 'string'
+      ? userData.address.split(',').map((part) => part.trim())
+      : []
+  const hasBillingAddress =
+    addressParts.length === 6 && addressParts.every(Boolean)
 
   return {
     name: profileName || userData.name || '',
     email: email || userData.email || '',
     phone: userData.phone || '',
-    address: userData.address || '',
-    city: userData.city || '',
-    postalCode: userData.postalCode || '',
-    country: userData.country || '',
+    address: hasBillingAddress
+      ? `${addressParts[4]}, ${addressParts[5]}`
+      : userData.address || '',
+    city: hasBillingAddress ? addressParts[3] : userData.city || '',
+    postalCode: hasBillingAddress ? addressParts[2] : userData.postalCode || '',
+    country: hasBillingAddress ? addressParts[0] : userData.country || '',
   }
 }
 
