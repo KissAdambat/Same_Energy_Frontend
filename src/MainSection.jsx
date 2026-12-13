@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 export default function MainSection() {
   return (
     <>
@@ -17,9 +19,9 @@ export default function MainSection() {
                 ENERGY
               </h1>
               <p>DIFFERENT PEOPLE - SAME ENERGY</p>
-              <a href="../shop/shop.html" className="hero-button">
+              <Link to="/shop" className="hero-button">
                 EXPLORE COLLECTION
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -34,9 +36,9 @@ export default function MainSection() {
                 ENERGY
               </h1>
               <p>DIFFERENT PEOPLE - SAME ENERGY</p>
-              <a href="../shop/shop.html" className="hero-button">
+              <Link to="/shop" className="hero-button">
                 EXPLORE COLLECTION
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -51,9 +53,9 @@ export default function MainSection() {
                 ENERGY
               </h1>
               <p>DIFFERENT PEOPLE - SAME ENERGY</p>
-              <a href="../shop/shop.html" className="hero-button">
+              <Link to="/shop" className="hero-button">
                 EXPLORE COLLECTION
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -68,9 +70,9 @@ export default function MainSection() {
                 ENERGY
               </h1>
               <p>DIFFERENT PEOPLE - SAME ENERGY</p>
-              <a href="../shop/shop.html" className="hero-button">
+              <Link to="/shop" className="hero-button">
                 EXPLORE COLLECTION
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -85,9 +87,9 @@ export default function MainSection() {
                 ENERGY
               </h1>
               <p>DIFFERENT PEOPLE - SAME ENERGY</p>
-              <a href="../shop/shop.html" className="hero-button">
+              <Link to="/shop" className="hero-button">
                 EXPLORE COLLECTION
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -102,9 +104,9 @@ export default function MainSection() {
                 ENERGY
               </h1>
               <p>DIFFERENT PEOPLE - SAME ENERGY</p>
-              <a href="../shop/shop.html" className="hero-button">
+              <Link to="/shop" className="hero-button">
                 EXPLORE COLLECTION
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -119,9 +121,9 @@ export default function MainSection() {
                 ENERGY
               </h1>
               <p>DIFFERENT PEOPLE - SAME ENERGY</p>
-              <a href="../shop/shop.html" className="hero-button">
+              <Link to="/shop" className="hero-button">
                 EXPLORE COLLECTION
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -136,9 +138,9 @@ export default function MainSection() {
                 ENERGY
               </h1>
               <p>DIFFERENT PEOPLE - SAME ENERGY</p>
-              <a href="../shop/shop.html" className="hero-button">
+              <Link to="/shop" className="hero-button">
                 EXPLORE COLLECTION
-              </a>
+              </Link>
             </div>
           </div>
         </div>

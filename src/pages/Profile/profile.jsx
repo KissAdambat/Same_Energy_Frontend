@@ -82,6 +82,8 @@ export default function Profile() {
 
   function logout() {
     localStorage.removeItem('sameenergy_user_email')
+    localStorage.removeItem('sameenergy_user_id')
+    localStorage.removeItem('sameenergy_user_data')
     window.dispatchEvent(new Event('sameenergy:auth-change'))
     navigate('/login', { replace: true })
   }

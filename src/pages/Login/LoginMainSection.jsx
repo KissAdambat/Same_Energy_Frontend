@@ -19,6 +19,68 @@ async function readResponse(response) {
   }
 }
 
+function getUserRecord(body) {
+  if (Array.isArray(body)) return body[0] ?? {}
+  if (!body || typeof body !== 'object') return {}
+
+  const nestedRecord =
+    body.user ?? body.User ?? body.data ?? body.Data ?? body.result ?? body.Result
+  if (Array.isArray(nestedRecord)) return nestedRecord[0] ?? {}
+  return nestedRecord && typeof nestedRecord === 'object' ? nestedRecord : body
+}
+
+function getUserField(record, fieldNames) {
+  const matchingEntry = Object.entries(record).find(([key, value]) => {
+    return fieldNames.some(
+      (fieldName) => fieldName.toLowerCase() === key.toLowerCase(),
+    ) && value != null
+  })
+  return matchingEntry?.[1]
+}
+
+function getAuthenticatedUserData(body, fallbackEmail) {
+  const user = getUserRecord(body)
+  const addressValue = getUserField(user, [
+    'address',
+    'streetAddress',
+    'shippingAddress',
+  ])
+  const address =
+    addressValue && typeof addressValue === 'object'
+      ? getUserField(addressValue, ['street', 'addressLine', 'address'])
+      : addressValue
+  const firstName = getUserField(user, ['firstName'])
+  const lastName = getUserField(user, ['lastName'])
+
+  return {
+    id: getUserField(user, ['id', 'userId', 'user_id']),
+    name:
+      getUserField(user, ['name', 'fullName', 'displayName']) ||
+      [firstName, lastName].filter(Boolean).join(' '),
+    email: getUserField(user, ['email', 'emailAddress']) || fallbackEmail,
+    phone: getUserField(user, ['phone', 'phoneNumber', 'telephone']) || '',
+    address: address || '',
+    city:
+      getUserField(user, ['city', 'town']) ||
+      (addressValue && typeof addressValue === 'object'
+        ? getUserField(addressValue, ['city', 'town'])
+        : '') ||
+      '',
+    postalCode:
+      getUserField(user, ['postalCode', 'zipCode', 'zip']) ||
+      (addressValue && typeof addressValue === 'object'
+        ? getUserField(addressValue, ['postalCode', 'zipCode', 'zip'])
+        : '') ||
+      '',
+    country:
+      getUserField(user, ['country']) ||
+      (addressValue && typeof addressValue === 'object'
+        ? getUserField(addressValue, ['country'])
+        : '') ||
+      '',
+  }
+}
+
 export default function LoginMainSection() {
   const navigate = useNavigate()
   const [showRegister, setShowRegister] = useState(false)
@@ -47,6 +109,19 @@ export default function LoginMainSection() {
         )
       }
 
+      const userData = getAuthenticatedUserData(body, email)
+      if (userData.id != null) {
+        localStorage.setItem('sameenergy_user_id', String(userData.id))
+      } else {
+        localStorage.removeItem('sameenergy_user_id')
+      }
+      localStorage.setItem('sameenergy_user_data', JSON.stringify(userData))
+      if (userData.name) {
+        localStorage.setItem(
+          `sameenergy_profile_name:${email}`,
+          userData.name,
+        )
+      }
       localStorage.setItem('sameenergy_user_email', email)
       window.dispatchEvent(new Event('sameenergy:auth-change'))
       navigate('/profile')
